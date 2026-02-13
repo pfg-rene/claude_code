@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import { Upload, AlertCircle } from 'lucide-react';
+import { Upload, AlertCircle, ArrowLeft } from 'lucide-react';
 
-const DataTapeAnalyzer = () => {
+const DataTapeAnalyzer = ({ onBack }) => {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [fxRate, setFxRate] = useState(0.017);
@@ -304,6 +304,11 @@ const DataTapeAnalyzer = () => {
     return (
       <div className="min-h-screen bg-gray-50 p-8">
         <div className="max-w-4xl mx-auto">
+          {onBack && (
+            <button onClick={onBack} className="mb-4 inline-flex items-center gap-1 text-sm text-gray-600 hover:text-gray-900 cursor-pointer">
+              <ArrowLeft className="w-4 h-4" /> Back to Home
+            </button>
+          )}
           <div className="bg-white rounded-lg shadow-lg p-8">
             <div className="text-center">
               <Upload className="mx-auto h-12 w-12 text-blue-500 mb-4" />
@@ -342,7 +347,14 @@ const DataTapeAnalyzer = () => {
         {/* Header */}
         <div className="bg-white rounded-lg shadow p-6 mb-6">
           <div className="flex justify-between items-center mb-4">
-            <h1 className="text-2xl font-bold">Data Tape Dashboard</h1>
+            <div className="flex items-center gap-3">
+              {onBack && (
+                <button onClick={onBack} className="text-gray-500 hover:text-gray-800 cursor-pointer">
+                  <ArrowLeft className="w-5 h-5" />
+                </button>
+              )}
+              <h1 className="text-2xl font-bold">Data Tape Dashboard</h1>
+            </div>
             <label className="cursor-pointer px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm">
               <Upload className="inline mr-2 h-4 w-4" />
               Upload New
