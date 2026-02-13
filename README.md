@@ -1,16 +1,51 @@
-# React + Vite
+# Data Tape Analyzer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A client-side React web application for analyzing loan portfolio data. Upload CSV/TXT files containing loan data to view portfolio stratifications and performance metrics — all processing happens in the browser with no backend required.
 
-Currently, two official plugins are available:
+## Getting Started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Prerequisites
 
-## React Compiler
+- [Node.js](https://nodejs.org/) (v18 or later recommended)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Installation
 
-## Expanding the ESLint configuration
+```bash
+npm install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Running the App
+
+```bash
+npm run dev
+```
+
+Then open your browser to **http://localhost:5173**.
+
+### Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Usage
+
+1. **Upload** a CSV or TXT file containing loan portfolio data.
+2. **Configure** analysis settings:
+   - FX Rate to USD
+   - Cohort Date Field
+   - Number of cohorts (1–24)
+   - Loan type filter
+   - Display mode (Amount, # of Loans, or % of Column)
+   - Value mode (Outstanding Balance vs Originated Balance)
+3. **Analyze** results across two tabs:
+   - **Portfolio Stratifications** — breakdowns by cohort, loan type, industry, region, business classification, and term
+   - **Portfolio Performance** — collections, yield (MOIC), NPL rates, and delinquency trends
+
+## Tech Stack
+
+- [React](https://react.dev/) with [Vite](https://vite.dev/)
+- [Recharts](https://recharts.org/) for data visualization
+- [Papa Parse](https://www.papaparse.com/) for CSV parsing
+- [Tailwind CSS](https://tailwindcss.com/) for styling
